@@ -19,11 +19,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Services\" />
+      <ProjectReference Include="..\HotelDatabase\HotelDatabase.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\HotelDatabase\HotelDatabase.csproj" />
+      <Folder Include="Interfaces\" />
     </ItemGroup>
 
 </Project>

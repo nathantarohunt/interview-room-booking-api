@@ -7,7 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
-//builder.Services.RegisterHotelDatabaseServices();
+builder.Services.RegisterHotelDatabaseServices();
+builder.Services.RegisterDevHotelDatabaseServices();
 
 var app = builder.Build();
 

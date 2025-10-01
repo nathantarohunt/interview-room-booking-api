@@ -4,3 +4,11 @@ GET {{RoomBookingApi_HostAddress}}/api/
 Accept: application/json
 
 ###
+
+POST {{RoomBookingApi_HostAddress}}/dev/seed
+Accept: application/json
+
+###
+
+DELETE {{RoomBookingApi_HostAddress}}/dev/reset
+Accept: application/json

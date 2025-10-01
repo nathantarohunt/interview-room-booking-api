@@ -6,7 +6,7 @@ namespace HotelDatabase;
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<HotelEntity> Hotels { get; set; }
-    public DbSet<BookingEntity> Bookings { get; set; }
+    public DbSet<RoomBookingSlotEntity> Bookings { get; set; }
     public DbSet<RoomEntity> Rooms { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -18,7 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<RoomEntity>()
             .HasKey(room => room.Id);
 
-        modelBuilder.Entity<BookingEntity>()
+        modelBuilder.Entity<RoomBookingSlotEntity>()
             .HasKey(booking => booking.Id);
         
         // Relationships
@@ -27,13 +27,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .WithMany()
             .HasForeignKey(room => room.HotelId);
         
-        modelBuilder.Entity<BookingEntity>()
+        modelBuilder.Entity<RoomBookingSlotEntity>()
             .HasOne(booking => booking.Room)
             .WithMany()
             .HasForeignKey(booking => booking.RoomId);
         
         // Indices
-        modelBuilder.Entity<BookingEntity>()
+        modelBuilder.Entity<RoomBookingSlotEntity>()
             .HasIndex(booking => new { booking.RoomId, booking.Date })
             .IsUnique();
         

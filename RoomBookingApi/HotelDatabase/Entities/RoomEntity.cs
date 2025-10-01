@@ -2,7 +2,7 @@
 
 namespace HotelDatabase.Entities;
 
-public class RoomEntity
+public record RoomEntity
 {
     public int Id { get; set; }
     public int HotelId { get; set; }

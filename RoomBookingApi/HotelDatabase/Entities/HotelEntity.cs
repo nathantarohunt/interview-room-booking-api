@@ -1,6 +1,6 @@
 ﻿namespace HotelDatabase.Entities;
 
-public class HotelEntity
+public record HotelEntity
 {
     public int Id { get; set; }
     

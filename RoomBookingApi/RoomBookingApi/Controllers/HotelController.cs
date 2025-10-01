@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using HotelDatabase.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace RoomBookingApi.Controllers;
 
 [ApiController]
 [Route("api")]
-public class HotelController : ControllerBase
+public class HotelController(IHotelStore hotelStore) : ControllerBase
 {
     /**
      * Find hotel by name - GET
@@ -21,6 +22,7 @@ public class HotelController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> Get()
     {
+        hotelStore.RetrieveHotel("testHotel");
         return Ok("test");
     }
     

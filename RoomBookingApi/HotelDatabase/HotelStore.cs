@@ -1,13 +1,16 @@
 ﻿using HotelDatabase.Interfaces;
-using RoomBookingApi.Models;
+using HotelDatabase.Mapping;
+using RoomBooking.Common.Models;
 
 namespace HotelDatabase;
 
-public class HotelStore(AppDbContext dbContext) : IHotelStore
+internal class HotelStore(AppDbContext dbContext) : IHotelStore
 {
-    public HotelModel RetrieveHotel(string hotelName)
+    public HotelModel? RetrieveHotel(string hotelName)
     {
-        throw new NotImplementedException();
+        var result = dbContext.Hotels.SingleOrDefault(hotel => hotel.Name == hotelName);
+
+        return result?.ToModel();
     }
 
     public IEnumerable<RoomModel> RetrieveRoomsInRange(DateTime startDate, DateTime endDate)
@@ -20,8 +23,13 @@ public class HotelStore(AppDbContext dbContext) : IHotelStore
         throw new NotImplementedException();
     }
 
-    public BookingModel RetrieveBooking(Guid bookingReference)
+    public RoomBookingSlotModel? RetrieveBooking(Guid bookingReference)
     {
+        var matches = dbContext.Bookings.Where(booking => booking.BookingReference == bookingReference);
+        
         throw new NotImplementedException();
+        // TODO - aggregate matches.
+
+       // return result?.ToModel();
     }
 }
