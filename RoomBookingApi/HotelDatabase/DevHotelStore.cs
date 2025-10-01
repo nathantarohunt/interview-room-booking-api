@@ -16,6 +16,7 @@ public class DevHotelStore(AppDbContext dbContext) : IDevHotelStore
     public async Task Seed()
     {
         await dbContext.Database.MigrateAsync();
+        await Reset();
         for (int i = 0; i < numHotelsToSeed; i++)
         {
             var hotel = SeedHotel(i);
