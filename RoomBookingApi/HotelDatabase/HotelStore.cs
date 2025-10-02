@@ -9,7 +9,6 @@ namespace HotelDatabase;
 
 internal class HotelStore(AppDbContext dbContext) : IHotelStore
 {
-    // todo - consider making this more flexible?
     public async Task<HotelModel?> RetrieveHotel(string hotelName)
     {
         var result = await dbContext.Hotels.SingleOrDefaultAsync(hotel => hotel.Name == hotelName);
@@ -50,14 +49,18 @@ internal class HotelStore(AppDbContext dbContext) : IHotelStore
         throw new NotImplementedException();
     }
 
-    public Task<RoomBookingSlotModel?> RetrieveBooking(Guid bookingReference)
+    public async Task<BookingModel?> RetrieveBooking(Guid bookingReference)
     {
-        var matches = dbContext.Bookings.Where(booking => booking.BookingReference == bookingReference);
+        var matches = await dbContext.Bookings
+            .Include(booking => booking.Room)
+            .Include(booking => booking.Room.Hotel)
+            .Where(booking => booking.BookingReference == bookingReference)
+            .ToListAsync();
         
-        throw new NotImplementedException();
-        // TODO - aggregate matches.
+        var matchingBookingSlotModels = 
+            matches.Select(bookingSlot => bookingSlot.ToModel()).ToList();
 
-       // return result?.ToModel();
+        return matches.Count != 0 ? new BookingModel(matchingBookingSlotModels) : null;
     }
     
 }

@@ -10,6 +10,11 @@ Accept: application/json
 
 ###
 
+GET {{RoomBookingApi_HostAddress}}/api/booking?bookingReference=E7B00687-9E62-4A1A-BD2F-F3685B7E9E19
+Accept: application/json
+
+###
+
 POST {{RoomBookingApi_HostAddress}}/dev/seed
 Accept: application/json
 

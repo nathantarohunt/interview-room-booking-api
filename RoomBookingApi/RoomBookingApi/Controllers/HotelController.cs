@@ -44,12 +44,15 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
     //     return Ok(possibleRooms);
     // }
     //
-    // [HttpGet("booking")]
-    // public async Task<IActionResult> RetrieveBooking(
-    //     [FromQuery] Guid bookingReference)
-    // {
-    //     var possibleRooms = await hotelStore.RetrieveRoomsInDateRangeForGroup(numPeople, startDate, endDate, hotelName);
-    //     return Ok(possibleRooms);
-    // }
+    
+    [HttpGet("booking")]
+    public async Task<IActionResult> RetrieveBooking(
+        [FromQuery] Guid bookingReference)
+    {
+        var booking = await hotelStore.RetrieveBooking(bookingReference);
+        
+        if (booking is null) return NotFound();
+        return Ok(booking);
+    }
     
 }
