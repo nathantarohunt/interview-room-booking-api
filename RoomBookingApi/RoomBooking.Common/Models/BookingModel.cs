@@ -2,11 +2,10 @@
 
 public class BookingModel
 {
-    // todo - consider restricting get and set more
-    public string HotelName { get; set; }
-    public string RoomNumber { get; set; }
-    public DateTime StartDate { get; set; }
-    public DateTime EndDate { get; set; }
+    public string HotelName { get; init; }
+    public string RoomNumber { get; init; }
+    public DateTime StartDate { get; init; }
+    public DateTime EndDate { get; init; }
 
     public BookingModel(IEnumerable<RoomBookingSlotModel> bookedSlots)
     {

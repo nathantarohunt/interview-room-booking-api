@@ -4,10 +4,10 @@ namespace RoomBooking.Common.Models;
 
 public class RoomModel
 {
-    public int Id { get; set; }
-    public int HotelId { get; set; }
-    public string Number { get; set; }
+    public int Id { get; init; }
+    public int HotelId { get; init; }
+    public required string Number { get; init; }
     
-    public HotelModel Hotel { get; set; }
-    public RoomType Type { get; set; }
+    public required HotelModel Hotel { get; init; }
+    public RoomType Type { get; init; }
 }

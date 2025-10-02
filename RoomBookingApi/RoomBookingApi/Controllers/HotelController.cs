@@ -1,5 +1,6 @@
 ﻿using HotelDatabase.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using RoomBookingApi.Dtos;
 
 namespace RoomBookingApi.Controllers;
 
@@ -13,7 +14,7 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
      * Book a room - POST
      * Find booking details based on booking reference - GET
      */
-
+    
     [HttpGet("hotel")]
     public async Task<IActionResult> GetHotel([FromQuery] string hotelName)
     {
@@ -34,12 +35,13 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
     
     [HttpPost("booking")]
     public async Task<IActionResult> BookRoom(
-        [FromQuery] string hotelName,
-        [FromQuery] string roomNumber,
-        [FromQuery] DateTime startDate,
-        [FromQuery] DateTime endDate)
+        [FromBody] BookingDto bookingDto)
     {
-        var bookingReference = await hotelStore.CreateBooking(hotelName, roomNumber, startDate, endDate);
+        var bookingReference = await hotelStore.CreateBooking(
+            bookingDto.HotelName,
+            bookingDto.RoomNumber,
+            bookingDto.StartDate,
+            bookingDto.EndDate);
         return Ok(bookingReference);
     }
     

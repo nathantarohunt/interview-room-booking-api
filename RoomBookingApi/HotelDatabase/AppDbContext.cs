@@ -32,8 +32,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .WithMany()
             .HasForeignKey(booking => booking.RoomId);
         
-        // todo - consider if these required
-        
         // Indices
         modelBuilder.Entity<RoomBookingSlotEntity>()
             .HasIndex(booking => new { booking.RoomId, booking.Date })
