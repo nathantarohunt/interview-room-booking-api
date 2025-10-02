@@ -1,5 +1,4 @@
 ﻿using HotelDatabase.Interfaces;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace RoomBookingApi.Controllers;
@@ -8,22 +7,49 @@ namespace RoomBookingApi.Controllers;
 [Route("api")]
 public class HotelController(IHotelStore hotelStore) : ControllerBase
 {
+    // todo - consider just having the hotel store directly - we might not need an intermediate service
     /**
      * Find hotel by name - GET
      * Find available rooms between two dates for given number of people - GET
      * Book a room - POST - Idempotent
      * Find booking details based on booking reference - GET
-     *
-     * Dev functionality (maybe put this in another controller?)
-     * Seed data - Can we use dependency injection? - POST - consider using autofixture in tests
-     * Reset - Remove all data - DELETE
      */
 
-    [HttpGet]
-    public async Task<IActionResult> Get([FromQuery] string hotelName)
+    [HttpGet("hotel")]
+    public async Task<IActionResult> GetHotel([FromQuery] string hotelName)
     {
         var hotel = await hotelStore.RetrieveHotel(hotelName);
         return Ok(hotel);
     }
+    
+    [HttpGet("rooms")]
+    public async Task<IActionResult> GetPotentialRooms(
+        [FromQuery] string? hotelName,
+        [FromQuery] int numPeople,
+        [FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate)
+    {
+        var possibleRooms = await hotelStore.RetrieveRoomsInDateRangeForGroup(numPeople, startDate, endDate, hotelName);
+        return Ok(possibleRooms);
+    }
+    
+    // [HttpPost("booking")]
+    // public async Task<IActionResult> BookRoom(
+    //     [FromQuery] string hotelName,
+    //     [FromQuery] string roomNumber,
+    //     [FromQuery] DateTime startDate,
+    //     [FromQuery] DateTime endDate)
+    // {
+    //     var possibleRooms = await hotelStore.RetrieveRoomsInDateRangeForGroup(numPeople, startDate, endDate, hotelName);
+    //     return Ok(possibleRooms);
+    // }
+    //
+    // [HttpGet("booking")]
+    // public async Task<IActionResult> RetrieveBooking(
+    //     [FromQuery] Guid bookingReference)
+    // {
+    //     var possibleRooms = await hotelStore.RetrieveRoomsInDateRangeForGroup(numPeople, startDate, endDate, hotelName);
+    //     return Ok(possibleRooms);
+    // }
     
 }

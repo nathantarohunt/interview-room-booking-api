@@ -7,7 +7,6 @@ namespace RoomBookingApi.Controllers;
 [Route("dev")]
 public class DevelopmentToolsController(IDevHotelStore devHotelStore) : ControllerBase
 {
-    // This uses random values to seed, so strictly speaking isn't idempotent
     [HttpPost("seed")]
     public async Task<IActionResult> Seed()
     {
