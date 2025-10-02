@@ -12,7 +12,7 @@ public class DevelopmentToolsController(IDevHotelStore devHotelStore) : Controll
     {
         await devHotelStore.Seed();
         
-        return Ok("seed");
+        return Ok();
     }
 
     [HttpDelete("reset")]
@@ -20,6 +20,6 @@ public class DevelopmentToolsController(IDevHotelStore devHotelStore) : Controll
     {
         await devHotelStore.Reset();
         
-        return Ok("reset");
+        return Ok();
     }
 }
