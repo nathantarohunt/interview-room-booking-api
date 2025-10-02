@@ -1,6 +1,6 @@
 @RoomBookingApi_HostAddress = http://localhost:5011
 
-GET {{RoomBookingApi_HostAddress}}/api/
+GET {{RoomBookingApi_HostAddress}}/api?hotelName=Hotel%200
 Accept: application/json
 
 ###

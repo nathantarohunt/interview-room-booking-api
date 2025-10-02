@@ -20,10 +20,10 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
      */
 
     [HttpGet]
-    public async Task<IActionResult> Get()
+    public async Task<IActionResult> Get([FromQuery] string hotelName)
     {
-        hotelStore.RetrieveHotel("testHotel");
-        return Ok("test");
+        var hotel = await hotelStore.RetrieveHotel(hotelName);
+        return Ok(hotel);
     }
     
 }
