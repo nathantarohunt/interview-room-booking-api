@@ -7,11 +7,10 @@ namespace RoomBookingApi.Controllers;
 [Route("api")]
 public class HotelController(IHotelStore hotelStore) : ControllerBase
 {
-    // todo - consider just having the hotel store directly - we might not need an intermediate service
     /**
      * Find hotel by name - GET
      * Find available rooms between two dates for given number of people - GET
-     * Book a room - POST - Idempotent
+     * Book a room - POST
      * Find booking details based on booking reference - GET
      */
 
@@ -33,17 +32,17 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
         return Ok(possibleRooms);
     }
     
-    // [HttpPost("booking")]
-    // public async Task<IActionResult> BookRoom(
-    //     [FromQuery] string hotelName,
-    //     [FromQuery] string roomNumber,
-    //     [FromQuery] DateTime startDate,
-    //     [FromQuery] DateTime endDate)
-    // {
-    //     var possibleRooms = await hotelStore.RetrieveRoomsInDateRangeForGroup(numPeople, startDate, endDate, hotelName);
-    //     return Ok(possibleRooms);
-    // }
-    //
+    [HttpPost("booking")]
+    public async Task<IActionResult> BookRoom(
+        [FromQuery] string hotelName,
+        [FromQuery] string roomNumber,
+        [FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate)
+    {
+        var bookingReference = await hotelStore.CreateBooking(hotelName, roomNumber, startDate, endDate);
+        return Ok(bookingReference);
+    }
+    
     
     [HttpGet("booking")]
     public async Task<IActionResult> RetrieveBooking(

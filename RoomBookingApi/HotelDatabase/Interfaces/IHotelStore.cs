@@ -11,9 +11,8 @@ public interface IHotelStore
         DateTime startDate,
         DateTime endDate,
         string? hotelName);
-    
-    // TODO - this returns booking number - will throw an exception if already booked
-    public Task<int> CreateBooking(DateTime startDate, DateTime endDate, RoomModel room);
+
+    public Task<Guid> CreateBooking(string hotelName, string roomNumber, DateTime startDate, DateTime endDate);
     
     public Task<BookingModel?> RetrieveBooking(Guid bookingReference);
 }

@@ -44,9 +44,30 @@ internal class HotelStore(AppDbContext dbContext) : IHotelStore
         return matchingRoomModels;
     }
 
-    public Task<int> CreateBooking(DateTime startDate, DateTime endDate, RoomModel room)
+    public async Task<Guid> CreateBooking(string hotelName, string roomNumber, DateTime startDate, DateTime endDate)
     {
-        throw new NotImplementedException();
+        // Use a transaction to avoid race condition with multiple simultaneous bookings
+        await using var transaction = await dbContext.Database.BeginTransactionAsync();
+        
+        var numberOfDaysRequired = (endDate - startDate).Days;
+        
+        var availableBookingSlots = await dbContext.Bookings
+            .Where(bookingSlot => bookingSlot.Room.Hotel.Name == hotelName)
+            .Where(bookingSlot => bookingSlot.Room.Number == roomNumber)
+            .Where(bookingSlot => bookingSlot.Date >= startDate && bookingSlot.Date <= endDate)
+            .Where(bookingSlot => bookingSlot.BookingReference == null)
+            .ToListAsync();
+        
+        if (availableBookingSlots.Count < numberOfDaysRequired)
+            throw new InvalidOperationException("Bookings cannot be created in a booked period.");
+
+        var bookingReference = Guid.NewGuid();
+        availableBookingSlots.ForEach(bookingSlot => bookingSlot.BookingReference = bookingReference);
+        
+        await dbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        return bookingReference;
     }
 
     public async Task<BookingModel?> RetrieveBooking(Guid bookingReference)
