@@ -15,6 +15,8 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
     /// <param name="hotelName">The name of the hotel</param>
     /// <returns>The matching hotel details, if found.</returns>
     [HttpGet("hotel")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetHotel([FromQuery] string hotelName)
     {
         var hotel = await hotelStore.RetrieveHotel(hotelName);
@@ -57,6 +59,7 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
             bookingDto.RoomNumber,
             bookingDto.StartDate,
             bookingDto.EndDate);
+        
         return Ok(bookingReference);
     }
     
@@ -66,6 +69,8 @@ public class HotelController(IHotelStore hotelStore) : ControllerBase
     /// <param name="bookingReference">The GUID that uniquely identifies the booking reference.</param>
     /// <returns>The matching booking details, if found.</returns>
     [HttpGet("booking")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> RetrieveBooking(
         [FromQuery] Guid bookingReference)
     {
