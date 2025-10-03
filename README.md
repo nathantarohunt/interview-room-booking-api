@@ -5,6 +5,7 @@ This project was completed as part of a technical take-home assignment.
 The API allows clients to:
 * Search for hotel by name
 * Find available rooms between two dates for a given number of guests
+  * As guests may wish to split their group across multiple rooms, rooms are returned which are suitable for groups of a size up to and including the group size i.e. groups of 1 will only be returned single rooms, groups of 2 will be returned single and double rooms, etc.
 * Create a booking for a given hotel room at a given hotel between two dates (inclusive)
 * Retrieve booking details by reference
 * Reset and seed the database for testing purposes
