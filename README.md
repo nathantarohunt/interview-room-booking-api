@@ -28,7 +28,8 @@ The API allows clients to:
 
 # Limitations
 * As mentioned, a booking is made by setting a booking number on a booking slot, but it is not checked or enforced whether or not there are too many people for the room being booked. This could be corrected by taking a group size when creating a booking for a particular room and validating at that point. Group size could also be stored together with the booking slot, so that it can be retrieved when retrieving a booking by booking reference.
-* Seeding is semi-random. Therefore without easy direct access to the database (i.e. when running in Azure) it is not easy to test whether or not the endpoint responses align with the seeded data. Seeding also currently only creates single night bookings (although you can create multi-night bookings with the API).
+* Seeding is semi-random. Therefore without easy direct access to the database (i.e. when running in Azure) it is not easy to test whether or not the endpoint responses align with the seeded data. Seeding also currently only creates single night bookings (although you can create multi-night bookings with the API), and only creates booking slots for the first 30 days of October 2025.
+* The use of 'booking slots' means that there are a finite number of booking slots based on the slots in the database - you cannot create bookings beyond the dates to which booking slots have been created. It is assumed that this system might have a separate periodic job that creates new slots - for example so that you're covered for bookings for the next two years.
 
 # How to use
 
