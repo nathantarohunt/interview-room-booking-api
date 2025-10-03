@@ -1,6 +1,6 @@
 # Room Booking API
 A simple hotel room booking API built with ASP.NET Core and Entity Framework Core, using an underlying SQLite database.
-This project was completed as part of a technical take-home assignment.
+This project was completed as a technical take-home assignment.
 
 The API allows clients to:
 * Search for hotel by name
